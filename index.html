@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Code — Så fungerar det</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a1f2e 0%, #0d1117 100%);
+      border-bottom: 1px solid #30363d;
+      padding: 60px 20px 50px;
+      text-align: center;
+    }
+
+    header .badge {
+      display: inline-block;
+      background: #238636;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      background: linear-gradient(90deg, #79c0ff, #a5d6ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+    }
+
+    header p {
+      font-size: 1.15rem;
+      color: #8b949e;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    main {
+      max-width: 860px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #e6edf3;
+      margin-bottom: 24px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #21262d;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-bottom: 60px;
+    }
+
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: #58a6ff;
+      transform: translateY(-2px);
+    }
+
+    .card .icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #e6edf3;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #8b949e;
+    }
+
+    .intro-block {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-left: 4px solid #58a6ff;
+      border-radius: 8px;
+      padding: 28px 32px;
+      margin-bottom: 60px;
+      color: #c9d1d9;
+      font-size: 1.05rem;
+    }
+
+    .intro-block strong { color: #79c0ff; }
+
+    .steps {
+      counter-reset: steps;
+      margin-bottom: 60px;
+    }
+
+    .step {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .step-number {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      background: #1f6feb;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    .step-content h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #e6edf3;
+      margin-bottom: 6px;
+    }
+
+    .step-content p {
+      font-size: 0.92rem;
+      color: #8b949e;
+    }
+
+    code {
+      background: #21262d;
+      border: 1px solid #30363d;
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 0.88em;
+      color: #ff7b72;
+    }
+
+    .cta {
+      text-align: center;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      padding: 40px 20px;
+      margin-bottom: 60px;
+    }
+
+    .cta h2 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+      color: #e6edf3;
+    }
+
+    .cta p {
+      color: #8b949e;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #238636;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 10px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn:hover { background: #2ea043; }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      border-top: 1px solid #21262d;
+      color: #484f58;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">Anthropic</div>
+    <h1>Claude Code</h1>
+    <p>Ditt AI-drivna kodningsverktyg direkt i terminalen — byggt av Anthropic.</p>
+  </header>
+
+  <main>
+
+    <div class="intro-block">
+      <strong>Claude Code</strong> är ett kommandoradsverktyg från Anthropic som låter dig arbeta med kod tillsammans med Claude AI.
+      Du kan ställa frågor, skriva och ändra kod, köra kommandon och hantera hela projekt — allt via ett enkelt gränssnitt i terminalen.
+    </div>
+
+    <p class="section-title">Vad kan Claude Code göra?</p>
+    <div class="card-grid">
+      <div class="card">
+        <div class="icon">🧠</div>
+        <h3>Förstår hela kodbasen</h3>
+        <p>Claude läser och analyserar dina filer för att ge svar och förslag i rätt kontext.</p>
+      </div>
+      <div class="card">
+        <div class="icon">✏️</div>
+        <h3>Skriver och redigerar kod</h3>
+        <p>Be Claude lägga till en funktion, fixa en bugg eller refaktorera — direkt i dina filer.</p>
+      </div>
+      <div class="card">
+        <div class="icon">💻</div>
+        <h3>Kör kommandon</h3>
+        <p>Claude kan köra terminalkommandon, tester och byggsystem åt dig.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔀</div>
+        <h3>Hanterar Git</h3>
+        <p>Skapar commits, grenar och pull requests utan att du behöver lämna samtalet.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔌</div>
+        <h3>MCP-integration</h3>
+        <p>Koppla ihop Claude med externa verktyg och tjänster via Model Context Protocol.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔒</div>
+        <h3>Du har kontrollen</h3>
+        <p>Claude frågar alltid om lov innan det utförs känsliga eller destruktiva åtgärder.</p>
+      </div>
+    </div>
+
+    <p class="section-title">Kom igång på 4 steg</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h3>Installera Node.js</h3>
+          <p>Ladda ner och installera Node.js från <strong>nodejs.org</strong>. Det krävs för att köra Claude Code.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h3>Installera Claude Code</h3>
+          <p>Öppna en terminal och kör: <code>npm install -g @anthropic-ai/claude-code</code></p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h3>Starta i ditt projekt</h3>
+          <p>Navigera till din projektmapp och kör <code>claude</code> för att starta.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <h3>Börja koda med AI</h3>
+          <p>Skriv vad du vill ha hjälp med på vanlig svenska eller engelska — Claude tar hand om resten.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <h2>Redo att testa?</h2>
+      <p>Besök den officiella dokumentationen för att lära dig mer och komma igång.</p>
+      <a class="btn" href="https://docs.anthropic.com/en/docs/claude-code/overview" target="_blank">
+        Läs dokumentationen
+      </a>
+    </div>
+
+  </main>
+
+  <footer>
+    Byggd med hjälp av Claude Code &mdash; Anthropic &copy; 2025
+  </footer>
+
+</body>
+</html>
